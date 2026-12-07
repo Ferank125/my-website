@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crypto Luxury — Buy Luxury with Crypto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050505;--panel:#101010;--line:#242424;--orange:#ff8a18;--muted:#8a8a8a;--white:#f7f7f7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Montserrat,Arial,sans-serif}a{color:inherit;text-decoration:none}button,select,input{font:inherit}
+.top{height:47px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;color:#aaa;font-size:11px}.top-left,.top-right{display:flex;align-items:center;gap:24px}.top select{background:#151515;color:#ddd;border:0;border-radius:20px;padding:8px 13px;font-size:11px}.top .location{letter-spacing:.4px}
+.header{height:103px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:25px}.menu-button{width:58px;height:58px;border:1px solid #333;border-radius:13px;background:#111;color:white;font-size:25px;cursor:pointer}.logo{display:flex;align-items:center;gap:12px;margin-right:auto}.logo-symbol{height:57px;width:57px;border:5px solid var(--orange);border-radius:4px;color:white;font-size:34px;font-weight:900;display:grid;place-items:center;line-height:1}.logo-name{font-weight:900;font-size:23px;letter-spacing:-1px;line-height:1}.logo-name small{display:block;font-size:10px;letter-spacing:5px;font-weight:600;margin-top:5px}.actions{display:flex;gap:29px;align-items:center}.actions button{background:none;border:0;color:white;font-size:25px;cursor:pointer;position:relative}.actions button span{font-size:10px;position:absolute;top:-5px;right:-9px;background:var(--orange);color:#111;border-radius:50%;padding:3px 5px}
+.hero{min-height:690px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 55% 85%,#633000 0%,#211000 27%,#050505 62%);padding:54px 5% 25px}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#050505 0%,rgba(5,5,5,.93) 38%,rgba(5,5,5,.05) 78%,#050505 100%);pointer-events:none}.hero-copy{position:relative;z-index:2;max-width:800px}.hero h1{font-size:clamp(42px,7vw,76px);line-height:1.08;letter-spacing:-3px;margin:0;font-weight:800}.hero h1 .orange{color:var(--orange)}.hero h2{font-size:clamp(26px,4vw,42px);margin:16px 0 0;font-weight:700;letter-spacing:-1.5px}.hero-cats{display:flex;align-items:center;gap:30px;margin-top:76px;font-size:clamp(15px,2.6vw,27px);font-weight:500;color:#858585;letter-spacing:1px}.hero-cats a:first-child{color:var(--orange);font-weight:800}.hero-cats i{font-style:normal;color:#777;font-size:34px}.car-image{position:absolute;z-index:1;width:min(1000px,94vw);height:380px;object-fit:contain;object-position:center;right:0;bottom:34px;filter:drop-shadow(0 25px 38px #000)}.coins{position:absolute;z-index:3;bottom:15px;left:0;right:0;display:flex;justify-content:center;gap:25px;align-items:center}.coin{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:800;color:white;background:#f7931a}.coin:nth-child(2){background:#333}.coin:nth-child(3){background:#50b9a6}.coin:nth-child(4){background:#2775ca}.coin:nth-child(5){background:#b89c42}.coin:nth-child(6){background:#6d54c8}
+.section{padding:75px 5%;background:#080808}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:28px}.kicker{font-size:10px;letter-spacing:3px;color:var(--orange);font-weight:700}.section h2{font-size:36px;margin:10px 0 0;letter-spacing:-1.5px}.section h2 em{font-style:normal;color:var(--orange)}.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.cat{height:230px;position:relative;overflow:hidden;background:#171717;border:1px solid #242424}.cat img{width:100%;height:100%;object-fit:cover;opacity:.72;transition:.4s}.cat:hover img{transform:scale(1.06);opacity:.95}.cat:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000c,transparent 70%)}.cat strong{position:absolute;z-index:1;left:20px;bottom:19px;font-size:20px}.products{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.product{background:#111;border:1px solid #242424}.product img{width:100%;height:190px;object-fit:cover}.product-info{padding:15px}.product small{color:var(--orange);font-size:9px;letter-spacing:1.5px}.product h3{font-size:15px;margin:8px 0}.product p{font-size:11px;color:#999}.product-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:15px}.product-bottom b{font-size:13px}.product-bottom button,.orange-btn{background:var(--orange);color:#111;border:0;padding:11px 14px;font-size:10px;font-weight:800;cursor:pointer}
+.banner{margin:25px 5% 70px;padding:42px;background:linear-gradient(110deg,#17100a,#080808);border:1px solid #352311;display:flex;justify-content:space-between;align-items:center}.banner h2{font-size:32px;margin:8px 0}.banner p{color:#aaa;font-size:12px;max-width:550px;line-height:1.8}.footer{border-top:1px solid var(--line);padding:45px 5%;display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px;color:#999;font-size:11px}.footer b{color:white;display:block;margin-bottom:13px}.footer a{display:block;margin:9px 0}.copyright{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;font-size:9px}
+.drawer{position:fixed;right:-390px;top:0;height:100vh;width:min(370px,90vw);background:#111;z-index:20;padding:25px;transition:.3s;border-left:1px solid #333}.drawer.open{right:0}.drawer-head{display:flex;justify-content:space-between;align-items:center}.drawer button{cursor:pointer}.drawer-close{background:none;color:white;border:0;font-size:23px}.cart-row{padding:15px 0;border-bottom:1px solid #333;font-size:12px}.shade{display:none;position:fixed;inset:0;background:#000a;z-index:19}.shade.show{display:block}.notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222;border:1px solid #444;padding:12px 18px;font-size:11px;display:none;z-index:30}.notice.show{display:block}
+.cars-page{display:none;padding:34px 5% 65px;background:#050505;min-height:75vh}.cars-page.active{display:block}.cars-page-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}.back-btn{background:#171717;color:#eee;border:1px solid #444;border-radius:8px;padding:11px 15px;cursor:pointer}.cars-title{display:flex;justify-content:space-between;align-items:end;margin-bottom:26px}.cars-title h2{font-size:clamp(32px,5vw,48px);margin:8px 0}.cars-title h2 em{font-style:normal;color:var(--orange)}.cars-title p{color:#999;font-size:12px;line-height:1.7}.cars-count{color:#999;font-size:10px;letter-spacing:2px}.cars-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.car-card{overflow:hidden;border:1px solid #34302a;border-radius:20px;background:linear-gradient(160deg,#171717 45%,#482506 100%);position:relative;display:flex;flex-direction:column;min-width:0}.car-card-image{height:190px;background:#eee;position:relative;overflow:hidden}.car-card-image img{width:100%;height:100%;object-fit:cover}.stock-pill{position:absolute;left:15px;top:15px;background:#9fce69e8;color:#fff;padding:9px 13px;border-radius:18px;font-size:11px}.discount-pill{position:absolute;right:12px;top:12px;background:#91ce45;color:#fff;padding:7px 11px;border-radius:18px;font-size:11px}.car-card-body{padding:20px;display:flex;flex-direction:column;flex:1}.car-card h3{font-size:19px;line-height:1.35;margin:0 0 9px;min-height:76px;overflow-wrap:anywhere}.car-card .trim{font-size:11px;color:#bbb;line-height:1.6;min-height:34px}.car-price{display:flex;align-items:center;gap:11px;margin:20px 0;color:var(--orange);font-size:20px;font-weight:800;overflow-wrap:anywhere}.btc-icon{height:42px;width:42px;flex:0 0 42px;border-radius:50%;background:#f7931a;color:#fff;display:grid;place-items:center;font-size:25px}.car-actions{display:flex;gap:9px;margin-top:auto}.car-actions button{flex:1;border:1px solid #ff9a20;border-radius:9px;padding:12px 8px;font-weight:700;cursor:pointer}.details-btn{background:transparent;color:#ffbd72}.buy-btn{background:linear-gradient(120deg,#ff9c22,#e86c00);color:#111}.price-disclaimer{color:#777;font-size:10px;line-height:1.8;margin-top:28px;border-top:1px solid #292929;padding-top:18px}
+@media(max-width:700px){.cars-page{padding:25px 5% 50px}.cars-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.car-card{border-radius:17px}.car-card-image{height:140px}.car-card-body{padding:13px}.car-card h3{font-size:15px;min-height:82px}.car-card .trim{font-size:10px}.car-price{font-size:16px;gap:7px;margin:15px 0}.btc-icon{width:36px;height:36px;flex-basis:36px;font-size:21px}.car-actions{flex-direction:column}.car-actions button{font-size:10px;padding:10px 5px}.cars-title p{max-width:270px}.cars-page-top{gap:10px}.cars-count{font-size:8px}}
+@media(max-width:700px){.top{padding:0 4%;height:42px}.top-left{gap:8px}.top-right{gap:8px}.top select{max-width:105px;padding:7px}.header{height:82px;padding:0 4%;gap:13px}.menu-button{width:44px;height:44px;font-size:20px}.logo-symbol{width:44px;height:44px;font-size:26px;border-width:4px}.logo-name{font-size:17px}.logo-name small{font-size:8px;letter-spacing:3px}.actions{gap:15px}.actions button{font-size:21px}.hero{min-height:670px;padding:50px 5% 20px}.hero h1{letter-spacing:-2px}.hero-cats{margin-top:65px;gap:14px}.hero-cats i{font-size:25px}.car-image{width:110%;height:330px;right:-5%;bottom:75px}.coins{bottom:15px;gap:13px}.coin{width:38px;height:38px;font-size:19px}.section{padding:55px 5%}.section h2{font-size:29px}.categories{grid-template-columns:1fr 1fr}.cat{height:170px}.cat strong{font-size:16px;left:13px}.products{grid-template-columns:1fr 1fr;gap:10px}.product img{height:145px}.product-info{padding:11px}.banner{margin:10px 5% 50px;padding:25px;display:block}.banner h2{font-size:26px}.footer{grid-template-columns:1fr 1fr}.footer>div:first-child{grid-column:1/-1}}
+
+/* --- استایل اختصاصی برای مودال (پنجره بازشو) بدون تداخل --- */
+.car-modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 100; padding: 20px 15px; overflow-y: auto; }
+.car-modal-backdrop.open { display: block; }
+.car-modal { position: relative; width: min(750px, 100%); background: #111; border: 1px solid #333; border-radius: 18px; margin: 20px auto; display: flex; flex-direction: column; overflow: hidden; }
+.modal-x { position: absolute; right: 15px; top: 15px; z-index: 10; background: rgba(0,0,0,0.6); border: 1px solid #555; color: white; font-size: 24px; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; }
+.modal-main-image-wrap { width: 100%; height: 350px; background: #000; display: flex; align-items: center; justify-content: center; }
+.modal-main-image-wrap img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.4s ease; }
+.modal-gallery-thumbs { display: flex; gap: 10px; padding: 15px 20px; background: #151515; border-bottom: 1px solid #333; overflow-x: auto; }
+.modal-gallery-thumbs img { width: 70px; height: 50px; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid transparent; transition: 0.3s; }
+.modal-gallery-thumbs img.active { border-color: var(--orange); transform: scale(1.05); }
+.car-modal-content { padding: 25px; display: flex; flex-direction: column; }
+.spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 18px 0; }
+.spec-item { background: #222; border: 1px solid #333; border-radius: 9px; padding: 11px; }
+.spec-item small { display: block; color: #999; font-size: 9px; margin-bottom: 5px; }
+.spec-item b { font-size: 12px; }
+.detail-price { margin-top: 20px; border-top: 1px solid #333; padding-top: 15px; display: flex; flex-direction: column; gap: 7px; }
+.detail-price span, .detail-price small { color: #999; font-size: 10px; }
+.detail-price strong { color: var(--orange); font-size: 25px; }
+</style>
+</head>
+<body>
+
+<!-- هدر -->
+<div class="top"><div class="top-left"><span class="location">➤ &nbsp;USA ▾</span></div><div class="top-right"><select id="coinSelect"><option value="bitcoin">₿ Bitcoin (BTC)</option><option value="ethereum">Ξ Ethereum (ETH)</option><option value="tether">₮ Tether (USDT)</option><option value="solana">◎ Solana (SOL)</option><option value="litecoin">Ł Litecoin (LTC)</option></select><span id="rateStatus" style="font-size:9px;color:#aaa;white-space:nowrap">Loading live rates…</span></div></div>
+<header class="header"><button class="menu-button" aria-label="Menu">▦</button><a class="logo" href="#"><span class="logo-symbol">C</span><span class="logo-name">CRYPTO<small>L U X U R Y</small></span></a><div class="actions"><button aria-label="Cart" onclick="openCart()">🛒<span id="count">0</span></button></div></header>
+
+<!-- هیرو -->
+<section class="hero">
+  <div class="hero-copy">
+    <h1>BUY<br><span class="orange">V_</span><br>WITH BITCOIN</h1><h2>And cryptocurrency</h2>
+    <nav class="hero-cats"><a href="#cars-page" onclick="openCarsPage();return false">CARS</a><i>/</i><a href="#watches-page" onclick="openWatchesPage();return false">WATCHES</a><i>/</i><a href="#property">PROPERTY</a></nav>
+  </div>
+  <img class="car-image" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=90" alt="Luxury sports car">
+</section>
+
+<!-- صفحات دسته‌بندی -->
+<section class="cars-page" id="cars-page"><div class="cars-page-top"><button class="back-btn" onclick="closeCarsPage()">← Back to home</button></div><div class="cars-title"><h2>Luxury <em>Cars</em></h2><span class="cars-count" id="cars-count">0 VEHICLES</span></div><div class="cars-grid" id="carsGrid"></div></section>
+<section class="cars-page" id="watches-page"><div class="cars-page-top"><button class="back-btn" onclick="closeWatchesPage()">← Back</button></div><div class="cars-title"><h2>Luxury <em>Watches</em></h2><span class="cars-count" id="watches-count">0 WATCHES</span></div><div class="cars-grid" id="watchesGrid"></div></section>
+<section class="cars-page" id="property-page"><div class="cars-page-top"><button class="back-btn" onclick="closePropertyPage()">← Back</button></div><div class="cars-title"><h2>Luxury <em>Property</em></h2><span class="cars-count" id="property-count">0 PROPERTIES</span></div><div class="cars-grid" id="propertyGrid"></div></section>
+
+<!-- دسته‌بندی‌های اصلی و محصولات ویژه -->
+<section class="section">
+  <div class="section-head"><div><div class="kicker">DISCOVER THE EXCEPTIONAL</div><h2>Explore <em>Luxury</em></h2></div></div>
+  <div class="categories">
+    <a class="cat" href="#cars-page" onclick="openCarsPage();return false"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=85"><strong>Luxury Cars ↗</strong></a>
+    <a class="cat" href="#watches-page" onclick="openWatchesPage();return false"><img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=800&q=85"><strong>Watches ↗</strong></a>
+    <a class="cat" href="#property-page" onclick="openPropertyPage();return false"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=85"><strong>Property ↗</strong></a>
+  </div>
+</section>
+<section class="section"><div class="section-head"><div><div class="kicker">HANDPICKED FOR YOU</div><h2>Featured <em>Products</em></h2></div></div><div class="products" id="products"></div></section>
+
+<!-- مودال جزئیات و گالری -->
+<div class="car-modal-backdrop" id="carModal" onclick="if(event.target===this)closeCarDetails()">
+  <div class="car-modal">
+    <button class="modal-x" onclick="closeCarDetails()">×</button>
+    <div class="modal-main-image-wrap"><img id="detailImage" src="" alt="Product"></div>
+    <div class="modal-gallery-thumbs" id="galleryThumbs"></div>
+    <div class="car-modal-content">
+      <div class="kicker" id="detailKicker">PRODUCT DETAILS</div>
+      <h2 id="detailName" style="margin: 10px 0;"></h2>
+      <p id="detailDescription" style="color:#aaa; font-size:13px; line-height:1.6;"></p>
+      <div class="spec-grid" id="detailSpecs"></div>
+      <div class="detail-price">
+        <span>Indicative price</span>
+        <strong id="detailPrice"></strong>
+        <small id="detailUsd"></small>
+      </div>
+      <button class="orange-btn" id="detailAdd" style="width:100%; margin-top:20px; padding: 16px; border-radius: 10px;">ADD TO CART</button>
+    </div>
+  </div>
+</div>
+
+<!-- سبد خرید -->
+<aside class="drawer" id="drawer"><div class="drawer-head"><h3>Your cart</h3><button class="drawer-close" onclick="closeCart()">×</button></div><div id="cartContent">Your cart is empty.</div><div id="cartSummary" style="display:none;margin-top:22px;padding:18px;background:#1a1a1a;border:1px solid #444;border-radius:14px"><div style="display:flex;justify-content:space-between;font-size:13px"><b>Subtotal</b><span id="cartSubtotal">$0</span></div><div style="display:flex;justify-content:space-between;font-size:17px;margin-top:16px;color:var(--orange)"><b>Total</b><strong id="cartTotal">$0</strong></div><button class="orange-btn" style="width:100%;margin-top:18px" onclick="beginCheckout()">PROCEED TO CHECKOUT</button></div></aside><div class="shade" id="shade" onclick="closeCart()"></div>
+
+<!-- صفحه پرداخت -->
+<section class="checkout-page" id="checkoutPage">
+  <div class="checkout-title">Checkout</div>
+  <div class="checkout-wrap">
+    <div>
+      <h2 style="margin-bottom:20px;">Payment Details</h2>
+      <div class="checkout-line"><span>Selected Currency</span><strong>Crypto (via NOWPayments)</strong></div>
+      <p style="color:#aaa; font-size:12px; margin: 20px 0;">By clicking "PAY NOW", you will be securely redirected to NOWPayments to complete your transaction. Your total order amount will be calculated automatically.</p>
+      <button type="button" class="checkout-submit" style="background:#ff8a18; color:#000; font-weight:bold; font-size:16px; padding:20px;" onclick="processCryptoPayment()">PAY NOW WITH CRYPTO</button>
+      <button type="button" class="back-btn" style="margin-top:15px; width:100%;" onclick="leaveCheckout()">← Back to shopping</button>
+    </div>
+    <aside class="checkout-summary">
+      <h3>Order summary</h3>
+      <div id="checkoutItems"></div>
+      <div class="checkout-line"><span>Total</span><strong id="checkoutTotal">—</strong></div>
+    </aside>
+  </div>
+</section>
+<div class="notice" id="notice"></div>
+
+<script>
+// داده‌های محصولات
+const cars=[
+ {name:'2023 Lamborghini Aventador SVJ Roadster',price:950000,img:'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=900&q=85',desc:'Open-top V12 supercar listing.',specs:{Year:'2023',Make:'Lamborghini',Model:'Aventador SVJ',Engine:'6.5L V12',Power:'770 hp',Transmission:'7-speed ISR',Drivetrain:'AWD'},gallery:['https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=600','https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=600','https://images.unsplash.com/photo-1502877338535-766e1452684a?w=600']},
+ {name:'2020 Rolls-Royce Cullinan 6.8 Blue',price:310000,img:'https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=900&q=85',desc:'Luxury SUV listing.',specs:{Year:'2020',Make:'Rolls-Royce',Model:'Cullinan',Engine:'6.75L V12',Power:'563 hp',Transmission:'Automatic',Drivetrain:'AWD'},gallery:['https://images.unsplash.com/photo-1563720223185-11003d516935?w=600','https://images.unsplash.com/photo-1603584173870-7f23f760a3a3?w=600']}
+];
+const watches=[
+{name:'Rolex 1908 39mm White Gold',price:42000,img:'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=900&q=85',desc:'Dress-watch listing.',specs:{Brand:'Rolex',Collection:'1908',Material:'White Gold',Dial:'Black'},gallery:['https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=600','https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=600']}
+];
+const properties=[
+{name:'Modern Beverly Hills Villa',price:12500000,img:'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85',desc:'Stunning modern villa.',specs:{Type:'Villa',Beds:'6',Baths:'8',SqFt:'12,000'},gallery:['https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600','https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600']}
+];
+
+let cart=[]; const box=document.getElementById('products'); const coinSelect=document.getElementById('coinSelect');
+const coins={ bitcoin:{symbol:'BTC',name:'Bitcoin',fallback:68000}, ethereum:{symbol:'ETH',name:'Ethereum',fallback:3500}, tether:{symbol:'USDT',name:'Tether',fallback:1}, solana:{symbol:'SOL',name:'Solana',fallback:150}, litecoin:{symbol:'LTC',name:'Litecoin',fallback:85} };
+let usdRates={};
+
+function selectedCoin(){return coins[coinSelect.value]||coins.bitcoin}
+function priceOf(p){return Number(p[2].replace(/[$,]/g,''))}
+function amountFromUsd(usd){const rate=usdRates[coinSelect.value]||selectedCoin().fallback;return usd/rate}
+function cryptoMoney(usd){ const amount=amountFromUsd(usd), c=selectedCoin(); const decimals=c.symbol==='USDT'?2:(amount>=100?4:8); return amount.toLocaleString('en-US',{minimumFractionDigits:decimals,maximumFractionDigits:decimals})+' '+c.symbol; }
+
+async function loadLiveRates() {
+  try {
+    const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,tether,solana,litecoin&vs_currencies=usd');
+    const data = await res.json();
+    for (let key in data) { if (data[key].usd) usdRates[key] = data[key].usd; }
+    document.getElementById('rateStatus').textContent='Live rates'; document.getElementById('rateStatus').style.color='#9acb69';
+  } catch (e) { document.getElementById('rateStatus').textContent='Rate unavailable'; }
+  renderAll();
+}
+
+function renderAll() {
+  drawFeatured(); renderCars(); renderWatches(); renderProperties(); renderCart();
+}
+
+function drawFeatured() {
+  const featured = [['Luxury Sports Car','Cars','$185000','https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=700&q=85'], ['Classic Timepiece','Watches','$12800','https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=700&q=85'], ['Modern Villa','Property','$2450000','https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=85']];
+  box.innerHTML = featured.map((p,i)=>`<article class="product"><img src="${p[3]}"><div class="product-info"><small>${p[1].toUpperCase()}</small><h3>${p[0]}</h3><div class="product-bottom"><b>${cryptoMoney(Number(p[2].replace(/[$,]/g,''))) }</b><button class="orange-btn" onclick="addFeatured(${i})">ADD +</button></div></div></article>`).join('');
+}
+
+function renderCars(){ document.getElementById('cars-count').textContent=cars.length+' VEHICLES'; document.getElementById('carsGrid').innerHTML=cars.map((c,i)=>`<article class="car-card"><div class="car-card-image"><img src="${c.img}" loading="lazy"></div><div class="car-card-body"><h3>${c.name}</h3><div class="car-price"><span class="btc-icon">₿</span><span>${cryptoMoney(c.price)}</span></div><div class="car-actions"><button class="details-btn" onclick="showItemDetails('Cars', ${i})">VIEW DETAILS</button><button class="buy-btn" onclick="addItemToCart('Cars', ${i})">ADD TO CART</button></div></div></article>`).join(''); }
+function renderWatches(){ document.getElementById('watches-count').textContent=watches.length+' WATCHES'; document.getElementById('watchesGrid').innerHTML=watches.map((w,i)=>`<article class="car-card"><div class="car-card-image"><img src="${w.img}" loading="lazy"></div><div class="car-card-body"><h3>${w.name}</h3><div class="car-price"><span class="btc-icon">₿</span><span>${cryptoMoney(w.price)}</span></div><div class="car-actions"><button class="details-btn" onclick="showItemDetails('Watches', ${i})">VIEW DETAILS</button><button class="buy-btn" onclick="addItemToCart('Watches', ${i})">ADD TO CART</button></div></div></article>`).join(''); }
+function renderProperties(){ document.getElementById('property-count').textContent=properties.length+' PROPERTIES'; document.getElementById('propertyGrid').innerHTML=properties.map((p,i)=>`<article class="car-card"><div class="car-card-image"><img src="${p.img}" loading="lazy"></div><div class="car-card-body"><h3>${p.name}</h3><div class="car-price"><span class="btc-icon">₿</span><span>${cryptoMoney(p.price)}</span></div><div class="car-actions"><button class="details-btn" onclick="showItemDetails('Property', ${i})">VIEW DETAILS</button><button class="buy-btn" onclick="addItemToCart('Property', ${i})">ADD TO CART</button></div></div></article>`).join(''); }
+
+function showItemDetails(type, i) {
+  let item, kicker;
+  if(type==='Cars'){item=cars[i];kicker='VEHICLE DETAILS';}
+  else if(type==='Watches'){item=watches[i];kicker='WATCH DETAILS';}
+  else if(type==='Property'){item=properties[i];kicker='PROPERTY DETAILS';}
+
+  document.getElementById('detailKicker').textContent=kicker;
+  document.getElementById('detailName').textContent=item.name;
+  document.getElementById('detailDescription').textContent=item.desc;
+  document.getElementById('detailPrice').textContent=cryptoMoney(item.price);
+  document.getElementById('detailUsd').textContent='USD reference: $'+item.price.toLocaleString();
+  document.getElementById('detailSpecs').innerHTML=Object.entries(item.specs).map(([k,v])=>`<div class="spec-item"><small>${k}</small><b>${v}</b></div>`).join('');
+
+  const mainImg = document.getElementById('detailImage');
+  mainImg.src = item.img;
+  const thumbsContainer = document.getElementById('galleryThumbs');
+  thumbsContainer.innerHTML = '';
+  const images = item.gallery || [item.img];
+  images.forEach((url, idx) => {
+    const img = document.createElement('img');
+    img.src = url;
+    if(idx===0) img.classList.add('active');
+    img.onclick = function() { mainImg.src = url; Array.from(thumbsContainer.children).forEach(c => c.classList.remove('active')); this.classList.add('active'); };
+    thumbsContainer.appendChild(img);
+  });
+
+  document.getElementById('detailAdd').onclick=()=>{addItemToCart(type, i);closeCarDetails()};
+  document.getElementById('carModal').classList.add('open');
+}
+function closeCarDetails(){document.getElementById('carModal').classList.remove('open')}
+
+function addItemToCart(type, i) {
+  let item; if(type==='Cars')item=cars[i]; else if(type==='Watches')item=watches[i]; else if(type==='Property')item=properties[i];
+  const cartItem=[item.name, type, '$'+item.price, item.img];
+  const found=cart.find(x=>x.item[0]===cartItem[0]); if(found)found.qty++; else cart.push({item:cartItem,qty:1});
+  renderCart(); notify('Added to cart.');
+}
+function addFeatured(i) {
+  const featured = [['Luxury Sports Car','Cars','$185000','https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=700&q=85'], ['Classic Timepiece','Watches','$12800','https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=700&q=85'], ['Modern Villa','Property','$2450000','https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=85']];
+  const p = featured[i]; const cartItem=[p[0], p[1], p[2], p[3]];
+  const found=cart.find(x=>x.item[0]===cartItem[0]); if(found)found.qty++; else cart.push({item:cartItem,qty:1});
+  renderCart(); notify('Added to cart.');
+}
+
+function renderCart() {
+  document.getElementById('count').textContent=cart.reduce((s,x)=>s+x.qty,0);
+  const content=document.getElementById('cartContent'); const summary=document.getElementById('cartSummary');
+  if(!cart.length){content.textContent='Your cart is empty.';summary.style.display='none';return}
+  content.innerHTML=cart.map((x,i)=>`<div class="cart-row" style="display:flex;justify-content:space-between;align-items:center"><div><b>${x.item[0]}</b><div style="color:#aaa;margin-top:5px">${cryptoMoney(priceOf(x.item))} each</div></div><strong style="color:var(--orange)">${cryptoMoney(priceOf(x.item)*x.qty)}</strong></div>`).join('');
+  const total=cart.reduce((s,x)=>s+priceOf(x.item)*x.qty,0);
+  document.getElementById('cartSubtotal').textContent=cryptoMoney(total);
+  document.getElementById('cartTotal').textContent=cryptoMoney(total); summary.style.display='block';
+}
+
+function openCart(){renderCart();document.getElementById('drawer').classList.add('open');document.getElementById('shade').classList.add('show')}
+function closeCart(){document.getElementById('drawer').classList.remove('open');document.getElementById('shade').classList.remove('show')}
+
+function openCarsPage(){ document.querySelector('.hero').style.display='none'; document.querySelectorAll('body > .section').forEach(el=>el.style.display='none'); document.querySelectorAll('.cars-page').forEach(el=>el.classList.remove('active')); document.getElementById('cars-page').classList.add('active'); window.scrollTo({top:0,behavior:'smooth'}); }
+function closeCarsPage(){ document.querySelector('.hero').style.display=''; document.querySelectorAll('body > .section').forEach(el=>el.style.display=''); document.getElementById('cars-page').classList.remove('active'); window.scrollTo({top:0,behavior:'smooth'}); }
+function openWatchesPage(){ document.querySelector('.hero').style.display='none'; document.querySelectorAll('body > .section').forEach(el=>el.style.display='none'); document.querySelectorAll('.cars-page').forEach(el=>el.classList.remove('active')); document.getElementById('watches-page').classList.add('active'); window.scrollTo({top:0,behavior:'smooth'}); }
+function closeWatchesPage(){ document.querySelector('.hero').style.display=''; document.querySelectorAll('body > .section').forEach(el=>el.style.display=''); document.getElementById('watches-page').classList.remove('active'); window.scrollTo({top:0,behavior:'smooth'}); }
+function openPropertyPage(){ document.querySelector('.hero').style.display='none'; document.querySelectorAll('body > .section').forEach(el=>el.style.display='none'); document.querySelectorAll('.cars-page').forEach(el=>el.classList.remove('active')); document.getElementById('property-page').classList.add('active'); window.scrollTo({top:0,behavior:'smooth'}); }
+function closePropertyPage(){ document.querySelector('.hero').style.display=''; document.querySelectorAll('body > .section').forEach(el=>el.style.display=''); document.getElementById('property-page').classList.remove('active'); window.scrollTo({top:0,behavior:'smooth'}); }
+
+function beginCheckout() {
+  if(!cart.length) return notify('Your cart is empty.');
+  closeCart(); document.querySelector('.hero').style.display='none'; document.querySelectorAll('body > .section').forEach(el=>el.style.display='none'); document.getElementById('checkoutPage').classList.add('active');
+  const list=document.getElementById('checkoutItems'); list.innerHTML=cart.map(x=>`<div class="checkout-line"><span>${x.item[0]} × ${x.qty}</span><strong>${cryptoMoney(priceOf(x.item)*x.qty)}</strong></div>`).join('');
+  const total=cart.reduce((sum,x)=>sum+priceOf(x.item)*x.qty,0);
+  document.getElementById('checkoutTotal').textContent=cryptoMoney(total); window.scrollTo({top:0,behavior:'smooth'});
+}
+function leaveCheckout() { document.getElementById('checkoutPage').classList.remove('active'); document.querySelector('.hero').style.display=''; document.querySelectorAll('body > .section').forEach(el=>el.style.display=''); window.scrollTo({top:0,behavior:'smooth'}); }
+
+// 🌟 اتصال واقعی به درگاه NOWPayments
+async function processCryptoPayment() {
+    if (cart.length === 0) { alert("Your cart is empty!"); return; }
+    const totalUsd = cart.reduce((sum, x) => sum + priceOf(x.item) * x.qty, 0);
+    const btn = event.target;
+    btn.innerText = "Connecting to Payment Gateway...";
+    btn.disabled = true;
+
+    try {
+        // درخواست به API برای ساخت فاکتور با مبلغ دقیق
+        const response = await fetch('https://api.nowpayments.io/v1/invoice', {
+            method: 'POST',
+            headers: {
+                'x-api-key': '9625afd3-a2ea-4671-8f8b-112a3bc66b29', // کلید شما
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                price_amount: totalUsd,
+                price_currency: 'usd',
+                order_id: 'ORDER_' + Date.now(),
+                order_description: 'Crypto Luxury Purchase',
+                success_url: 'https://ferank125.github.io/my-website/',
+                cancel_url: 'https://ferank125.github.io/my-website/',
+                is_fixed_rate: true,
+                is_fee_paid_by_user: true
+            })
+        });
+
+        const data = await response.json();
+
+        if (data.invoice_url) {
+            // هدایت کاربر به درگاه پرداخت
+            window.location.href = data.invoice_url;
+        } else {
+            alert("Error: " + (data.message || "Could not create invoice."));
+            btn.innerText = "PAY NOW WITH CRYPTO";
+            btn.disabled = false;
+        }
+    } catch (error) {
+        alert("Connection error. Please try again.");
+        btn.innerText = "PAY NOW WITH CRYPTO";
+        btn.disabled = false;
+    }
+}
+
+function notify(t){const n=document.getElementById('notice');n.textContent=t;n.classList.add('show');setTimeout(()=>n.classList.remove('show'),2400)}
+loadLiveRates();
+</script>
+</body>
+</html>
