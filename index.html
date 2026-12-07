@@ -49,257 +49,128 @@
 @media(max-width:760px){.checkout-wrap{grid-template-columns:1fr;margin:22px auto;gap:25px}.checkout-summary{position:static;grid-row:1}.checkout-grid{grid-template-columns:1fr}.checkout-step{margin:28px 0 20px}.checkout-title{padding:22px 10px}.checkout-main{padding-bottom:10px}}
 </style></head>
 <body>
-<div class="top"><div class="top-left"><span class="location">➤ &nbsp;USA ▾</span></div><div class="top-right"><select id="coinSelect"><option value="bitcoin">₿ Bitcoin (BTC)</option><option value="ethereum">Ξ Ethereum (ETH)</option><option value="tether">₮ Tether (USDT)</option><option value="solana">◎ Solana (SOL)</option><option value="litecoin">Ł Litecoin (LTC)</option></select><span id="rateStatus" style="font-size:9px;color:#aaa;white-space:nowrap">Loading live rates…</span><select id="lang"><option>🇬🇧 English</option><option>🇮🇷 فارسی</option><option>🇫🇷 Français</option><option>🇩🇪 Deutsch</option><option>🇪🇸 Español</option><option>🇸🇦 العربية</option><option>🇨🇳 中文</option></select></div></div>
+<div class="top"><div class="top-left"><span class="location">➤ &nbsp;USA ▾</span></div><div class="top-right"><select id="coinSelect"><option value="bitcoin">₿ Bitcoin (BTC)</option><option value="ethereum">Ξ Ethereum (ETH)</option><option value="tether">₮ Tether (USDT)</option><option value="solana">◎ Solana (SOL)</option><option value="litecoin">Ł Litecoin (LTC)</option></select><span id="rateStatus" style="font-size:9px;color:#aaa;white-space:nowrap">Loading live rates…</span></div></div>
 <header class="header"><button class="menu-button" aria-label="Menu">▦</button><a class="logo" href="#"><span class="logo-symbol">C</span><span class="logo-name">CRYPTO<small>L U X U R Y</small></span></a><div class="actions"><button aria-label="Search products" onclick="toggleHeaderSearch()">⌕</button><button aria-label="Account" onclick="notify('Customer accounts will be enabled in the production version.')">◎</button><button aria-label="Wishlist" onclick="notify('Wishlist preview')">♡</button><button aria-label="Cart" onclick="openCart()">🛒<span id="count">0</span></button></div></header>
 <div id="headerSearch" style="display:none;padding:12px 5%;background:#111;border-bottom:1px solid #333"><input id="globalSearch" type="search" placeholder="Search cars, watches, brands, models…" style="width:100%;background:#080808;color:white;border:1px solid #555;border-radius:8px;padding:13px"></div>
 <section class="hero"><div class="hero-copy"><h1>BUY<br><span class="orange">V_</span><br>WITH BITCOIN</h1><h2>And cryptocurrency</h2><nav class="hero-cats"><a href="#cars-page" onclick="openCarsPage();return false">CARS</a><i>/</i><a href="#watches-page" onclick="openWatchesPage();return false">WATCHES</a><i>/</i><a href="#property">PROPERTY</a></nav></div><img class="car-image" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=90" alt="Luxury sports car"><div class="coins"><span class="coin">₿</span><span class="coin">Ξ</span><span class="coin">₮</span><span class="coin">$</span><span class="coin">Ð</span><span class="coin">◎</span></div></section>
 
-<!-- صفحه خودروها -->
-<section class="cars-page" id="cars-page">
- <div class="cars-page-top"><button class="back-btn" onclick="closeCarsPage()">← Back to home</button><span class="kicker">CRYPTO LUXURY AUTOMOTIVE</span></div>
- <div class="cars-title"><div><div class="kicker">EXCLUSIVE COLLECTION</div><h2>Luxury <em>Cars</em></h2><p>Explore premium vehicles and view their specifications and live crypto-converted prices.</p></div><span class="cars-count" id="cars-count">0 VEHICLES</span></div>
- <div class="cars-grid" id="carsGrid"></div>
- <p class="price-disclaimer">Prices shown are indicative demonstration prices in USD, not verified live dealer offers.</p>
-</section>
+<section class="cars-page" id="cars-page"><div class="cars-page-top"><button class="back-btn" onclick="closeCarsPage()">← Back to home</button><span class="kicker">CRYPTO LUXURY AUTOMOTIVE</span></div><div class="cars-title"><div><div class="kicker">EXCLUSIVE COLLECTION</div><h2>Luxury <em>Cars</em></h2><p>Explore premium vehicles and view their specifications and live crypto-converted prices.</p></div><span class="cars-count" id="cars-count">0 VEHICLES</span></div><div class="cars-grid" id="carsGrid"></div><p class="price-disclaimer">Prices shown are indicative demonstration prices in USD, not verified live dealer offers.</p></section>
 
-<!-- صفحه ساعت‌ها -->
-<section class="cars-page" id="watches-page">
- <div class="cars-page-top"><button class="back-btn" onclick="closeWatchesPage()">← Back</button><span class="kicker">CRYPTO LUXURY TIMEPIECES</span></div>
- <div class="cars-title"><div><div class="kicker">EXCLUSIVE COLLECTION</div><h2>Luxury <em>Watches</em></h2><p>Explore selected luxury watches. Open any item to view details, specifications and converted crypto prices.</p></div><span class="cars-count" id="watches-count">0 WATCHES</span></div>
- <div class="cars-grid" id="watchesGrid"></div>
- <p class="price-disclaimer">Prices are illustrative USD listing references, not verified dealer quotes.</p>
-</section>
+<section class="cars-page" id="watches-page"><div class="cars-page-top"><button class="back-btn" onclick="closeWatchesPage()">← Back</button><span class="kicker">CRYPTO LUXURY TIMEPIECES</span></div><div class="cars-title"><div><div class="kicker">EXCLUSIVE COLLECTION</div><h2>Luxury <em>Watches</em></h2><p>Explore selected luxury watches. Open any item to view details, specifications and converted crypto prices.</p></div><span class="cars-count" id="watches-count">0 WATCHES</span></div><div class="cars-grid" id="watchesGrid"></div><p class="price-disclaimer">Prices are illustrative USD listing references, not verified dealer quotes.</p></section>
 
-<!-- صفحه املاک -->
-<section class="cars-page" id="property-page">
- <div class="cars-page-top"><button class="back-btn" onclick="closePropertyPage()">← Back</button><span class="kicker">CRYPTO LUXURY REAL ESTATE</span></div>
- <div class="cars-title"><div><div class="kicker">EXCLUSIVE COLLECTION</div><h2>Luxury <em>Property</em></h2><p>Explore premium properties, villas and penthouses.</p></div><span class="cars-count" id="property-count">0 PROPERTIES</span></div>
- <div class="cars-grid" id="propertyGrid"></div>
- <p class="price-disclaimer">Prices are illustrative USD listing references, not verified dealer quotes.</p>
-</section>
+<section class="cars-page" id="property-page"><div class="cars-page-top"><button class="back-btn" onclick="closePropertyPage()">← Back</button><span class="kicker">CRYPTO LUXURY REAL ESTATE</span></div><div class="cars-title"><div><div class="kicker">EXCLUSIVE COLLECTION</div><h2>Luxury <em>Property</em></h2><p>Explore premium properties, villas and penthouses.</p></div><span class="cars-count" id="property-count">0 PROPERTIES</span></div><div class="cars-grid" id="propertyGrid"></div><p class="price-disclaimer">Prices are illustrative USD listing references, not verified dealer quotes.</p></section>
 
-<!-- صفحه جواهرات -->
-<section class="cars-page" id="jewelry-page">
- <div class="cars-page-top"><button class="back-btn" onclick="closeJewelryPage()">← Back</button><span class="kicker">CRYPTO LUXURY JEWELRY</span></div>
- <div class="cars-title"><div><div class="kicker">EXCLUSIVE COLLECTION</div><h2>Luxury <em>Jewelry</em></h2><p>Explore fine jewelry and rare gemstones.</p></div><span class="cars-count" id="jewelry-count">0 ITEMS</span></div>
- <div class="cars-grid" id="jewelryGrid"></div>
- <p class="price-disclaimer">Prices are illustrative USD listing references, not verified dealer quotes.</p>
-</section>
+<section class="cars-page" id="jewelry-page"><div class="cars-page-top"><button class="back-btn" onclick="closeJewelryPage()">← Back</button><span class="kicker">CRYPTO LUXURY JEWELRY</span></div><div class="cars-title"><div><div class="kicker">EXCLUSIVE COLLECTION</div><h2>Luxury <em>Jewelry</em></h2><p>Explore fine jewelry and rare gemstones.</p></div><span class="cars-count" id="jewelry-count">0 ITEMS</span></div><div class="cars-grid" id="jewelryGrid"></div><p class="price-disclaimer">Prices are illustrative USD listing references, not verified dealer quotes.</p></section>
 
-<!-- صفحه الکترونیک -->
-<section class="cars-page" id="electronics-page">
- <div class="cars-page-top"><button class="back-btn" onclick="closeElectronicsPage()">← Back</button><span class="kicker">CRYPTO LUXURY ELECTRONICS</span></div>
- <div class="cars-title"><div><div class="kicker">EXCLUSIVE COLLECTION</div><h2>Luxury <em>Electronics</em></h2><p>Explore premium cameras, audio and gadgets.</p></div><span class="cars-count" id="electronics-count">0 ITEMS</span></div>
- <div class="cars-grid" id="electronicsGrid"></div>
- <p class="price-disclaimer">Prices are illustrative USD listing references, not verified dealer quotes.</p>
-</section>
+<section class="cars-page" id="electronics-page"><div class="cars-page-top"><button class="back-btn" onclick="closeElectronicsPage()">← Back</button><span class="kicker">CRYPTO LUXURY ELECTRONICS</span></div><div class="cars-title"><div><div class="kicker">EXCLUSIVE COLLECTION</div><h2>Luxury <em>Electronics</em></h2><p>Explore premium cameras, audio and gadgets.</p></div><span class="cars-count" id="electronics-count">0 ITEMS</span></div><div class="cars-grid" id="electronicsGrid"></div><p class="price-disclaimer">Prices are illustrative USD listing references, not verified dealer quotes.</p></section>
 
-<!-- صفحه اصلی (دسته‌بندی‌ها) -->
-<section class="section">
-  <div class="section-head"><div><div class="kicker">DISCOVER THE EXCEPTIONAL</div><h2>Explore <em>Luxury</em></h2></div>
-  <input id="search" placeholder="Search products…" style="background:#111;border:1px solid #333;padding:12px;color:white;width:190px"></div>
-  
-  <div class="categories" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
-    <a class="cat" href="#cars-page" onclick="openCarsPage();return false"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=85"><strong>Luxury Cars ↗</strong></a>
-    <a class="cat" href="#watches-page" onclick="openWatchesPage();return false"><img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=800&q=85"><strong>Watches ↗</strong></a>
-    <a class="cat" href="#property-page" onclick="openPropertyPage();return false"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=85"><strong>Property ↗</strong></a>
-    <a class="cat" href="#jewelry-page" onclick="openJewelryPage();return false"><img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=85"><strong>Jewelry ↗</strong></a>
-    <a class="cat" href="#electronics-page" onclick="openElectronicsPage();return false"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=85"><strong>Electronics ↗</strong></a>
-  </div>
-</section>
+<section class="section"><div class="section-head"><div><div class="kicker">DISCOVER THE EXCEPTIONAL</div><h2>Explore <em>Luxury</em></h2></div><input id="search" placeholder="Search products…" style="background:#111;border:1px solid #333;padding:12px;color:white;width:190px"></div><div class="categories" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));"><a class="cat" href="#cars-page" onclick="openCarsPage();return false"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=85"><strong>Luxury Cars ↗</strong></a><a class="cat" href="#watches-page" onclick="openWatchesPage();return false"><img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=800&q=85"><strong>Watches ↗</strong></a><a class="cat" href="#property-page" onclick="openPropertyPage();return false"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=85"><strong>Property ↗</strong></a><a class="cat" href="#jewelry-page" onclick="openJewelryPage();return false"><img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=85"><strong>Jewelry ↗</strong></a><a class="cat" href="#electronics-page" onclick="openElectronicsPage();return false"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=85"><strong>Electronics ↗</strong></a></div></section>
 
-<!-- بخش محصولات ویژه -->
-<section class="section" id="featured">
-  <div class="section-head"><div><div class="kicker">HANDPICKED FOR YOU</div><h2>Featured <em>Products</em></h2></div></div>
-  <div class="products" id="products"></div>
-</section>
+<section class="section" id="featured"><div class="section-head"><div><div class="kicker">HANDPICKED FOR YOU</div><h2>Featured <em>Products</em></h2></div></div><div class="products" id="products"></div></section>
 
 <div class="banner"><div><div class="kicker">CRYPTO LUXURY MARKETPLACE</div><h2>Luxury without limits.</h2><p>Discover exceptional cars, watches, property and more. Browse our curated demonstration collection and explore the future of digital-asset commerce.</p><button class="orange-btn" onclick="notify('Real checkout will be activated after payment-provider integration.')">EXPLORE MARKETPLACE ↗</button></div></div>
 
 <footer class="footer"><div><div class="logo"><span class="logo-symbol">C</span><span class="logo-name">CRYPTO<small>L U X U R Y</small></span></div><p>Luxury, discovered worldwide.</p></div><div><b>MARKETPLACE</b><a href="#cars-page" onclick="openCarsPage();return false">Cars</a><a href="#watches-page" onclick="openWatchesPage();return false">Watches</a><a href="#property-page" onclick="openPropertyPage();return false">Property</a></div><div><b>INFORMATION</b><a href="#">About us</a><a href="#">Contact</a><a href="#">Terms & privacy</a></div><div class="copyright">© 2026 CRYPTO LUXURY. DEMONSTRATION STOREFRONT.</div></footer>
 
-<!-- مودال جزئیات -->
-<div class="car-modal-backdrop" id="carModal" onclick="if(event.target===this)closeCarDetails()"><div class="car-modal"><button class="modal-x" onclick="closeCarDetails()">×</button><img id="detailImage" src="" alt="Product"><div class="car-modal-content"><div class="kicker" id="detailKicker">PRODUCT DETAILS</div><h2 id="detailName"></h2><p id="detailDescription"></p><div class="spec-grid" id="detailSpecs"></div><div class="detail-price"><span>Indicative price</span><strong id="detailPrice"></strong><small id="detailUsd"></small></div><button class="orange-btn" id="detailAdd" style="width:100%;margin-top:18px">ADD TO CART</button></div></div></div>
+<!-- مودال جزئیات با گالری -->
+<div class="car-modal-backdrop" id="carModal" onclick="if(event.target===this)closeCarDetails()">
+  <div class="car-modal" style="display: flex; flex-direction: column; padding: 0; background: #111; overflow: hidden; border-radius: 18px;">
+    <button class="modal-x" onclick="closeCarDetails()">×</button>
+    <div style="position: relative; width: 100%; height: 350px; background: #000; overflow: hidden; border-bottom: 1px solid #333;">
+      <img id="detailImage" src="" alt="Product" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;">
+    </div>
+    <div id="galleryThumbs" style="display: flex; gap: 10px; padding: 15px; overflow-x: auto; background: #151515; border-bottom: 1px solid #333;"></div>
+    <div class="car-modal-content" style="padding: 25px; background: #111;">
+      <div class="kicker" id="detailKicker">PRODUCT DETAILS</div>
+      <h2 id="detailName"></h2>
+      <p id="detailDescription"></p>
+      <div class="spec-grid" id="detailSpecs"></div>
+      <div class="detail-price" style="margin-top: 20px; border-top: 1px solid #333; padding-top: 15px;">
+        <span>Indicative price</span>
+        <strong id="detailPrice"></strong>
+        <small id="detailUsd"></small>
+      </div>
+      <button class="orange-btn" id="detailAdd" style="width:100%; margin-top:20px; padding: 15px;">ADD TO CART</button>
+    </div>
+  </div>
+</div>
 
-<!-- سبد خرید -->
 <aside class="drawer" id="drawer"><div class="drawer-head"><h3>Your cart</h3><button class="drawer-close" onclick="closeCart()">×</button></div><div id="cartContent">Your cart is empty.</div><div id="cartSummary" style="display:none;margin-top:22px;padding:18px;background:#1a1a1a;border:1px solid #444;border-radius:14px"><div style="display:flex;justify-content:space-between;font-size:13px"><b>Subtotal</b><span id="cartSubtotal">$0</span></div><div style="display:flex;justify-content:space-between;font-size:17px;margin-top:16px;color:var(--orange)"><b>Total</b><strong id="cartTotal">$0</strong></div><button class="orange-btn" style="width:100%;margin-top:18px" onclick="beginCheckout()">PROCEED TO CHECKOUT</button></div><p style="font-size:10px;color:#999;margin-top:25px">Demo only — no payment is collected.</p></aside><div class="shade" id="shade" onclick="closeCart()"></div>
 
-<!-- صفحه پرداخت -->
 <section class="checkout-page" id="checkoutPage">
  <div class="checkout-title">Checkout</div>
  <button class="checkout-back" type="button" onclick="leaveCheckout()">← Back to shopping</button>
  <form id="checkoutForm" class="checkout-wrap">
   <div class="checkout-main">
-   <div class="checkout-express">
-    <p>Express Checkout</p>
-    <button type="button" class="purple-btn" onclick="notify('Customer login will be available after account services are connected.')">Login For Fast Checkout</button>
-   </div>
-   <label class="checkout-label" for="checkoutEmail">Email address</label>
-   <input class="checkout-input" id="checkoutEmail" name="email" type="email" autocomplete="email" required>
-   <p class="checkout-note">You are currently checking out as a guest.</p>
-   <label class="checkout-check"><input type="checkbox" id="createAccount"> <span>Create an account with Crypto Luxury</span></label>
-
+   <div class="checkout-express"><p>Express Checkout</p><button type="button" class="purple-btn" onclick="notify('Customer login will be available after account services are connected.')">Login For Fast Checkout</button></div>
+   <label class="checkout-label" for="checkoutEmail">Email address</label><input class="checkout-input" id="checkoutEmail" name="email" type="email" autocomplete="email" required><p class="checkout-note">You are currently checking out as a guest.</p><label class="checkout-check"><input type="checkbox" id="createAccount"> <span>Create an account with Crypto Luxury</span></label>
    <div class="checkout-step"><span class="step-number">2</span><h2>SHIPPING<br>ADDRESS</h2></div>
-   <label class="checkout-label" for="country">Country/Region</label>
-   <select class="checkout-select" id="country" name="country" required>
-    <option value="">Select country/region</option>
-    <option>United States</option><option>United Kingdom</option><option>Canada</option><option>Australia</option><option>United Arab Emirates</option><option>Saudi Arabia</option><option>Germany</option><option>France</option><option>Italy</option><option>Spain</option><option>Netherlands</option><option>Switzerland</option><option>Turkey</option><option>Japan</option><option>Singapore</option><option>India</option><option>Brazil</option><option>Mexico</option><option>South Africa</option><option>Other / contact support</option>
-   </select>
-   <div class="checkout-grid">
-    <div><label class="checkout-label" for="firstName">First name</label><input class="checkout-input" id="firstName" name="firstName" autocomplete="given-name" required></div>
-    <div><label class="checkout-label" for="lastName">Last name</label><input class="checkout-input" id="lastName" name="lastName" autocomplete="family-name" required></div>
-   </div>
+   <label class="checkout-label" for="country">Country/Region</label><select class="checkout-select" id="country" name="country" required><option value="">Select country/region</option><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Australia</option><option>United Arab Emirates</option><option>Saudi Arabia</option><option>Germany</option><option>France</option><option>Italy</option><option>Spain</option><option>Netherlands</option><option>Switzerland</option><option>Turkey</option><option>Japan</option><option>Singapore</option><option>India</option><option>Brazil</option><option>Mexico</option><option>South Africa</option><option>Other / contact support</option></select>
+   <div class="checkout-grid"><div><label class="checkout-label" for="firstName">First name</label><input class="checkout-input" id="firstName" name="firstName" autocomplete="given-name" required></div><div><label class="checkout-label" for="lastName">Last name</label><input class="checkout-input" id="lastName" name="lastName" autocomplete="family-name" required></div></div>
    <label class="checkout-label" for="address">Address</label><input class="checkout-input" id="address" name="address" autocomplete="street-address" required>
-   <label class="checkout-label" for="address2"><button type="button" class="checkout-link" onclick="document.getElementById('address2').style.display='block';this.style.display='none'">+ Add apartment, suite, etc.</button></label>
-   <input class="checkout-input" id="address2" name="address2" placeholder="Apartment, suite, unit (optional)" style="display:none">
-   <div class="checkout-grid">
-    <div><label class="checkout-label" for="city">City</label><input class="checkout-input" id="city" name="city" autocomplete="address-level2" required></div>
-    <div><label class="checkout-label" for="region">State / Province / Region</label><input class="checkout-input" id="region" name="region" autocomplete="address-level1" required></div>
-   </div>
-   <div class="checkout-grid">
-    <div><label class="checkout-label" for="postal">ZIP / Postal code</label><input class="checkout-input" id="postal" name="postal" autocomplete="postal-code" required></div>
-    <div><label class="checkout-label" for="phone">Phone</label><input class="checkout-input" id="phone" name="phone" type="tel" autocomplete="tel" required></div>
-   </div>
-
-   <div class="checkout-step"><span class="step-number">3</span><h2>PAYMENT</h2></div>
-   <p class="checkout-note">Pay securely with cryptocurrency via NOWPayments. You will be redirected to a secure payment page to complete your transaction.</p>
-   
-   <!-- ویجت NOWPayments اینجا قرار می‌گیرد -->
-   <div style="text-align: center; margin: 30px 0; min-height: 700px;">
-     <iframe src="https://nowpayments.io/embeds/payment-widget?iid=5907550744" width="100%" height="696" frameborder="0" scrolling="no" style="overflow-y: hidden; max-width: 410px; margin: 0 auto; border-radius: 12px;"> Can't load widget </iframe>
-   </div>
-   
-   <p class="checkout-note" style="color:#ffbf78">After payment, you will receive an email confirmation with your order details.</p>
-   <div class="checkout-alert" id="checkoutAlert"></div>
+   <label class="checkout-label" for="address2"><button type="button" class="checkout-link" onclick="document.getElementById('address2').style.display='block';this.style.display='none'">+ Add apartment, suite, etc.</button></label><input class="checkout-input" id="address2" name="address2" placeholder="Apartment, suite, unit (optional)" style="display:none">
+   <div class="checkout-grid"><div><label class="checkout-label" for="city">City</label><input class="checkout-input" id="city" name="city" autocomplete="address-level2" required></div><div><label class="checkout-label" for="region">State / Province / Region</label><input class="checkout-input" id="region" name="region" autocomplete="address-level1" required></div></div>
+   <div class="checkout-grid"><div><label class="checkout-label" for="postal">ZIP / Postal code</label><input class="checkout-input" id="postal" name="postal" autocomplete="postal-code" required></div><div><label class="checkout-label" for="phone">Phone</label><input class="checkout-input" id="phone" name="phone" type="tel" autocomplete="tel" required></div></div>
+   <div class="checkout-step"><span class="step-number">3</span><h2>PAYMENT</h2></div><p class="checkout-note">Pay securely with cryptocurrency via NOWPayments. You will be redirected to a secure payment page to complete your transaction.</p><button type="button" class="checkout-submit" id="payWithCryptoBtn" onclick="processCryptoPayment()">PAY WITH CRYPTO NOW</button><p class="checkout-note" style="color:#ffbf78">After payment, you will receive an email confirmation with your order details.</p><div class="checkout-alert" id="checkoutAlert"></div>
   </div>
   <aside class="checkout-summary">
-   <h3>Order summary</h3>
-   <div id="checkoutItems"></div>
-   <div class="checkout-line"><span>Subtotal</span><strong id="checkoutSubtotal">—</strong></div>
-   <div class="checkout-line"><span>Shipping</span><strong>To be confirmed</strong></div>
-   <div class="checkout-total"><span>Estimated total</span><strong id="checkoutTotal">—</strong></div>
-   <p class="checkout-note">Shipping, taxes, customs duties and insurance are not included until confirmed by the seller.</p>
+   <h3>Order summary</h3><div id="checkoutItems"></div><div class="checkout-line"><span>Subtotal</span><strong id="checkoutSubtotal">—</strong></div><div class="checkout-line"><span>Shipping</span><strong>To be confirmed</strong></div><div class="checkout-total"><span>Estimated total</span><strong id="checkoutTotal">—</strong></div><p class="checkout-note">Shipping, taxes, customs duties and insurance are not included until confirmed by the seller.</p>
   </aside>
  </form>
 </section>
 <div class="notice" id="notice"></div>
+
 <script>
+// داده‌های محصولات
 const cars=[
  {name:'2020 McLaren Sabre 8.0 V8',price:3500000,img:'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=85',desc:'Ultra-exclusive McLaren Sabre-inspired listing.',specs:{Year:'2020',Make:'McLaren',Model:'Sabre',Engine:'V8',Power:'Seller confirmation required',Transmission:'Automatic',Drivetrain:'RWD'}},
  {name:'2023 Lamborghini Aventador SVJ Roadster',price:950000,img:'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=900&q=85',desc:'Open-top V12 supercar listing.',specs:{Year:'2023',Make:'Lamborghini',Model:'Aventador SVJ',Engine:'6.5L V12',Power:'770 hp',Transmission:'7-speed ISR',Drivetrain:'AWD'}},
- {name:'2020 Rolls-Royce Cullinan 6.8 Blue',price:310000,img:'https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=900&q=85',desc:'Luxury SUV listing.',specs:{Year:'2020',Make:'Rolls-Royce',Model:'Cullinan',Engine:'6.75L V12',Power:'563 hp',Transmission:'Automatic',Drivetrain:'AWD'}},
- {name:'2023 Mercedes-Benz C-Class C400',price:72000,img:'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=85',desc:'Mercedes-Benz C-Class listing.',specs:{Year:'2023',Make:'Mercedes',Model:'C400',Engine:'V4 Turbo',Power:'Confirm',Transmission:'Auto',Drivetrain:'AWD'}},
- {name:'2024 Mercedes-AMG G 63 V8 Carbon',price:245000,img:'https://images.unsplash.com/photo-1520031441872-2651d6e6e4b1?auto=format&fit=crop&w=900&q=85',desc:'AMG G 63 Carbon Edition.',specs:{Year:'2024',Make:'Mercedes-AMG',Model:'G 63',Engine:'4.0L V8',Power:'577 hp',Transmission:'9-speed',Drivetrain:'AWD'}},
- {name:'2024 Audi RS7 Sportback',price:135000,img:'https://images.unsplash.com/photo-1603584173870-7f23f760a3a3?auto=format&fit=crop&w=900&q=85',desc:'High-performance Audi Sportback.',specs:{Year:'2024',Make:'Audi',Model:'RS7',Engine:'4.0L V8',Power:'621 hp',Transmission:'Auto',Drivetrain:'AWD'}},
- {name:'2022 Ferrari SF90 Stradale',price:520000,img:'https://images.unsplash.com/photo-1592198084033-aade902d1aae?auto=format&fit=crop&w=900&q=85',desc:'Plug-in hybrid supercar.',specs:{Year:'2022',Make:'Ferrari',Model:'SF90',Engine:'4.0L V8 + E',Power:'986 hp',Transmission:'8-speed',Drivetrain:'AWD'}},
- {name:'2021 Porsche 911 Turbo S',price:220000,img:'https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=900&q=85',desc:'Iconic 911 Turbo S.',specs:{Year:'2021',Make:'Porsche',Model:'911 Turbo S',Engine:'3.8L Flat-6',Power:'640 hp',Transmission:'8-speed PDK',Drivetrain:'AWD'}},
- {name:'2023 Bentley Continental GT',price:280000,img:'https://images.unsplash.com/photo-1621135802920-133df287f89c?auto=format&fit=crop&w=900&q=85',desc:'Luxury grand tourer.',specs:{Year:'2023',Make:'Bentley',Model:'Continental GT',Engine:'6.0L W12',Power:'626 hp',Transmission:'8-speed',Drivetrain:'AWD'}}
+ {name:'2020 Rolls-Royce Cullinan 6.8 Blue',price:310000,img:'https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=900&q=85',desc:'Luxury SUV listing.',specs:{Year:'2020',Make:'Rolls-Royce',Model:'Cullinan',Engine:'6.75L V12',Power:'563 hp',Transmission:'Automatic',Drivetrain:'AWD'}}
 ];
 const watches=[
 {name:'Rolex 1908 39mm White Gold',price:42000,img:'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=900&q=85',desc:'Dress-watch listing.',specs:{Brand:'Rolex',Collection:'1908',Material:'White Gold',Dial:'Black'}},
-{name:'Rolex GMT-Master II Batgirl',price:24500,img:'https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=900&q=85',desc:'GMT-Master II style.',specs:{Brand:'Rolex',Collection:'GMT-Master II',Bezel:'Blue/Black',Bracelet:'Jubilee'}},
-{name:'Patek Philippe Nautilus 5811',price:125000,img:'https://images.unsplash.com/photo-1622434641406-a158123450f9?auto=format&fit=crop&w=900&q=85',desc:'Nautilus white-gold listing.',specs:{Brand:'Patek',Collection:'Nautilus',Material:'White Gold',Dial:'Blue'}},
-{name:'Piaget Polo Date',price:18500,img:'https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=900&q=85',desc:'Piaget Polo Date-style.',specs:{Brand:'Piaget',Collection:'Polo Date',Movement:'Automatic',Case:'42mm'}},
-{name:'Richard Mille RM 67-01',price:210000,img:'https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&w=900&q=85',desc:'Ultra-thin watch.',specs:{Brand:'Richard Mille',Collection:'RM 67-01',Movement:'Skeleton',Case:'Tonneau'}},
-{name:'Rolex Cosmograph Daytona',price:98000,img:'https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=900&q=85',desc:'Gold Daytona green-dial.',specs:{Brand:'Rolex',Collection:'Daytona',Material:'Gold',Dial:'Green'}},
-{name:'Cartier Santos Skeleton',price:62000,img:'https://images.unsplash.com/photo-1508057198894-247b23fe5ade?auto=format&fit=crop&w=900&q=85',desc:'Santos skeleton-style.',specs:{Brand:'Cartier',Collection:'Santos',Movement:'Skeleton',Finish:'Iced Out'}},
-{name:'Patek Philippe Aquanaut 5167A',price:68000,img:'https://images.unsplash.com/photo-1533139502658-0198f920d8e8?auto=format&fit=crop&w=900&q=85',desc:'Aquanaut 5167A-style.',specs:{Brand:'Patek',Collection:'Aquanaut',Reference:'5167A',Dial:'Black'}},
-{name:'Rolex Sky-Dweller Rhodium',price:46000,img:'https://images.unsplash.com/photo-1621360053452-1b93936f2a12?auto=format&fit=crop&w=900&q=85',desc:'Sky-Dweller-style.',specs:{Brand:'Rolex',Collection:'Sky-Dweller',Dial:'Rhodium',Strap:'Oysterflex'}},
-{name:'Rolex Tiffany Oyster Perpetual 41',price:38000,img:'https://images.unsplash.com/photo-1548171916-c0dea7f94ee1?auto=format&fit=crop&w=900&q=85',desc:'Oyster Perpetual turquoise-dial.',specs:{Brand:'Rolex',Collection:'Oyster Perpetual',Dial:'Turquoise',Case:'41mm'}},
-{name:'Audemars Piguet Royal Oak',price:55000,img:'https://images.unsplash.com/photo-1594534475808-b18fc33b045e?auto=format&fit=crop&w=900&q=85',desc:'Royal Oak classic.',specs:{Brand:'Audemars Piguet',Collection:'Royal Oak',Movement:'Automatic',Case:'Steel'}},
-{name:'Omega Speedmaster Moonwatch',price:8000,img:'https://images.unsplash.com/photo-1629581675599-4a5a7c5ebc0c?auto=format&fit=crop&w=900&q=85',desc:'Moonwatch Professional.',specs:{Brand:'Omega',Collection:'Speedmaster',Movement:'Manual',Case:'42mm'}}
+{name:'Rolex GMT-Master II Batgirl',price:24500,img:'https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=900&q=85',desc:'GMT-Master II style.',specs:{Brand:'Rolex',Collection:'GMT-Master II',Bezel:'Blue/Black',Bracelet:'Jubilee'}}
 ];
-const properties=[
-{name:'Modern Beverly Hills Villa',price:12500000,img:'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85',desc:'Stunning modern villa with panoramic views.',specs:{Type:'Villa',Beds:'6',Baths:'8',SqFt:'12,000'}},
-{name:'Penthouse in Manhattan',price:8500000,img:'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=85',desc:'Luxury penthouse in the heart of NYC.',specs:{Type:'Penthouse',Beds:'4',Baths:'5',SqFt:'5,500'}},
-{name:'Miami Beachfront Mansion',price:18200000,img:'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=85',desc:'Oceanfront property with private beach.',specs:{Type:'Mansion',Beds:'7',Baths:'9',SqFt:'15,000'}},
-{name:'London Mayfair Apartment',price:6200000,img:'https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=900&q=85',desc:'Elegant apartment in Mayfair.',specs:{Type:'Apartment',Beds:'3',Baths:'4',SqFt:'3,200'}},
-{name:'Dubai Marina Penthouse',price:4500000,img:'https://images.unsplash.com/photo-1567496898669-ee935f5f647a?auto=format&fit=crop&w=900&q=85',desc:'Luxurious penthouse overlooking Marina.',specs:{Type:'Penthouse',Beds:'4',Baths:'5',SqFt:'4,800'}},
-{name:'Swiss Alps Chalet',price:7800000,img:'https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=900&q=85',desc:'Cozy luxury chalet in the Alps.',specs:{Type:'Chalet',Beds:'5',Baths:'6',SqFt:'8,000'}}
-];
-const jewelry=[
-{name:'Cartier Love Bracelet',price:7500,img:'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85',desc:'Iconic Cartier Love Bracelet.',specs:{Brand:'Cartier',Material:'Gold',Type:'Bracelet'}},
-{name:'Tiffany Diamond Necklace',price:25000,img:'https://images.unsplash.com/photo-1599643478514-4a420bce2e7c?auto=format&fit=crop&w=900&q=85',desc:'Classic Tiffany diamond necklace.',specs:{Brand:'Tiffany',Material:'Platinum',Stone:'Diamond'}},
-{name:'Bulgari Serpenti Ring',price:12000,img:'https://images.unsplash.com/photo-1605100804763-247f67b2548f?auto=format&fit=crop&w=900&q=85',desc:'Elegant Serpenti ring.',specs:{Brand:'Bvlgari',Material:'Gold',Type:'Ring'}},
-{name:'Van Cleef & Arpels Earrings',price:18000,img:'https://images.unsplash.com/photo-1588444837495-c6cfeb53f32d?auto=format&fit=crop&w=900&q=85',desc:'Alhambra collection earrings.',specs:{Brand:'Van Cleef',Material:'Gold',Stone:'Mother of Pearl'}},
-{name:'Rolex Diamond Watch',price:45000,img:'https://images.unsplash.com/photo-1548169874-53e85f753f1e?auto=format&fit=crop&w=900&q=85',desc:'Rolex with diamond bezel.',specs:{Brand:'Rolex',Material:'Gold & Diamond',Type:'Watch'}},
-{name:'Harry Winston Diamond Ring',price:85000,img:'https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=900&q=85',desc:'Rare Harry Winston diamond.',specs:{Brand:'Harry Winston',Material:'Platinum',Stone:'Diamond'}}
-];
-const electronics=[
-{name:'Sony A7R V Camera',price:3900,img:'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=85',desc:'High-resolution mirrorless camera.',specs:{Brand:'Sony',Type:'Camera',Resolution:'61MP'}},
-{name:'MacBook Pro 16 M3 Max',price:4500,img:'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=900&q=85',desc:'Powerful laptop for professionals.',specs:{Brand:'Apple',Type:'Laptop',Chip:'M3 Max'}},
-{name:'Hasselblad X2D 100C',price:8200,img:'https://images.unsplash.com/photo-1510127034890-ba27508e9f1c?auto=format&fit=crop&w=900&q=85',desc:'Medium format camera.',specs:{Brand:'Hasselblad',Type:'Camera',Resolution:'100MP'}},
-{name:'Bose Professional Audio System',price:2500,img:'https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=900&q=85',desc:'Premium audio system.',specs:{Brand:'Bose',Type:'Audio',Power:'500W'}},
-{name:'DJI Mavic 3 Pro',price:2200,img:'https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=900&q=85',desc:'Pro drone with Hasselblad camera.',specs:{Brand:'DJI',Type:'Drone',Camera:'Hasselblad'}},
-{name:'ASUS ROG Strix Gaming PC',price:3500,img:'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=900&q=85',desc:'Ultimate gaming rig.',specs:{Brand:'ASUS',Type:'PC',GPU:'RTX 4090'}}
-];
+const properties=[{name:'Modern Beverly Hills Villa',price:12500000,img:'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85',desc:'Stunning modern villa.',specs:{Type:'Villa',Beds:'6',Baths:'8',SqFt:'12,000'}}];
+const jewelry=[{name:'Cartier Love Bracelet',price:7500,img:'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85',desc:'Iconic Cartier Love Bracelet.',specs:{Brand:'Cartier',Material:'Gold',Type:'Bracelet'}}];
+const electronics=[{name:'Sony A7R V Camera',price:3900,img:'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=85',desc:'High-resolution mirrorless camera.',specs:{Brand:'Sony',Type:'Camera',Resolution:'61MP'}}];
+
 let cart=[];
 const box=document.getElementById('products');
 const coinSelect=document.getElementById('coinSelect');
-const coins={
- bitcoin:{symbol:'BTC',name:'Bitcoin',fallback:68000},
- ethereum:{symbol:'ETH',name:'Ethereum',fallback:3500},
- tether:{symbol:'USDT',name:'Tether',fallback:1},
- solana:{symbol:'SOL',name:'Solana',fallback:150},
- litecoin:{symbol:'LTC',name:'Litecoin',fallback:85}
-};
+const coins={ bitcoin:{symbol:'BTC',name:'Bitcoin',fallback:68000}, ethereum:{symbol:'ETH',name:'Ethereum',fallback:3500}, tether:{symbol:'USDT',name:'Tether',fallback:1}, solana:{symbol:'SOL',name:'Solana',fallback:150}, litecoin:{symbol:'LTC',name:'Litecoin',fallback:85} };
 let usdRates={};
 let ratesUpdatedAt=null;
 let ratesAreLive=false;
 function selectedCoin(){return coins[coinSelect.value]||coins.bitcoin}
 function priceOf(p){return Number(p[2].replace(/[$,]/g,''))}
 function amountFromUsd(usd){const rate=usdRates[coinSelect.value]||selectedCoin().fallback;return usd/rate}
-function cryptoMoney(usd){
- const amount=amountFromUsd(usd), c=selectedCoin();
- const decimals=c.symbol==='USDT'?2:(amount>=100?4:8);
- return amount.toLocaleString('en-US',{minimumFractionDigits:decimals,maximumFractionDigits:decimals})+' '+c.symbol;
-}
-function updateRateStatus(){
- const el=document.getElementById('rateStatus');
- if(ratesAreLive && ratesUpdatedAt){
-   el.textContent='Live rates · '+ratesUpdatedAt.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
-   el.style.color='#9acb69';
- }else{
-   el.textContent='Live rate unavailable';
-   el.style.color='#ffad55';
- }
-}
+function cryptoMoney(usd){ const amount=amountFromUsd(usd), c=selectedCoin(); const decimals=c.symbol==='USDT'?2:(amount>=100?4:8); return amount.toLocaleString('en-US',{minimumFractionDigits:decimals,maximumFractionDigits:decimals})+' '+c.symbol; }
+function updateRateStatus(){ const el=document.getElementById('rateStatus'); if(ratesAreLive && ratesUpdatedAt){ el.textContent='Live rates · '+ratesUpdatedAt.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}); el.style.color='#9acb69'; } else { el.textContent='Live rate unavailable'; el.style.color='#ffad55'; } }
+
 async function loadLiveRates(){
  const ids='bitcoin,ethereum,tether,solana,litecoin';
  try{
    const response=await fetch('https://api.coingecko.com/api/v3/simple/price?ids='+ids+'&vs_currencies=usd',{cache:'no-store'});
    if(!response.ok)throw new Error('Rate service unavailable');
    const data=await response.json();
-   const fresh={
-     bitcoin:data.bitcoin?.usd,
-     ethereum:data.ethereum?.usd,
-     tether:data.tether?.usd,
-     solana:data.solana?.usd,
-     litecoin:data.litecoin?.usd
-   };
-   for(const [key,value] of Object.entries(fresh)){
-     if(typeof value==='number' && value>0)usdRates[key]=value;
-   }
+   const fresh={ bitcoin:data.bitcoin?.usd, ethereum:data.ethereum?.usd, tether:data.tether?.usd, solana:data.solana?.usd, litecoin:data.litecoin?.usd };
+   for(const [key,value] of Object.entries(fresh)){ if(typeof value==='number' && value>0)usdRates[key]=value; }
    if(Object.keys(usdRates).length!==5)throw new Error('Incomplete market rates');
-   ratesAreLive=true;
-   ratesUpdatedAt=new Date();
+   ratesAreLive=true; ratesUpdatedAt=new Date();
    localStorage.setItem('cryptoLuxuryRates',JSON.stringify({rates:usdRates,time:Date.now()}));
  }catch(error){
    ratesAreLive=false;
-   try{
-     const saved=JSON.parse(localStorage.getItem('cryptoLuxuryRates')||'null');
-     if(saved?.rates)usdRates={...usdRates,...saved.rates};
-   }catch(e){}
+   try{ const saved=JSON.parse(localStorage.getItem('cryptoLuxuryRates')||'null'); if(saved?.rates)usdRates={...usdRates,...saved.rates}; }catch(e){}
  }
- updateRateStatus();
- draw();
- renderCart();
+ updateRateStatus(); draw(); renderCart();
  if(document.getElementById("cars-page").classList.contains("active"))renderCars(); 
  if(document.getElementById("watches-page").classList.contains("active"))renderWatches();
  if(document.getElementById("property-page").classList.contains("active"))renderProperties();
  if(document.getElementById("jewelry-page").classList.contains("active"))renderJewelry();
  if(document.getElementById("electronics-page").classList.contains("active"))renderElectronics();
 }
+
 function renderCart(){
  document.getElementById('count').textContent=cart.reduce((s,x)=>s+x.qty,0);
  const content=document.getElementById('cartContent');
@@ -325,27 +196,15 @@ function changeQty(i,delta){cart[i].qty+=delta;if(cart[i].qty<=0)cart.splice(i,1
 function removeItem(i){cart.splice(i,1);renderCart()}
 function openCart(){renderCart();document.getElementById('drawer').classList.add('open');document.getElementById('shade').classList.add('show')}
 function closeCart(){document.getElementById('drawer').classList.remove('open');document.getElementById('shade').classList.remove('show')}
-function hideMainPage(){
-  document.querySelector('.hero').style.display='none';
-  document.querySelectorAll('body > .section, body > .banner, body > .footer').forEach(el=>el.style.display='none');
-  document.querySelectorAll('.cars-page').forEach(el=>el.classList.remove('active'));
-}
-function showMainPage(){
-  document.querySelector('.hero').style.display='';
-  document.querySelectorAll('body > .section, body > .banner, body > .footer').forEach(el=>el.style.display='');
-  document.querySelectorAll('.cars-page').forEach(el=>el.classList.remove('active'));
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-function openCarsPage(){ hideMainPage(); document.getElementById('cars-page').classList.add('active'); renderCars(); window.scrollTo({top:0,behavior:'smooth'}); }
-function closeCarsPage(){ showMainPage(); }
-function openWatchesPage(){ hideMainPage(); document.getElementById('watches-page').classList.add('active'); renderWatches(); window.scrollTo({top:0,behavior:'smooth'}); }
-function closeWatchesPage(){ showMainPage(); }
-function openPropertyPage(){ hideMainPage(); document.getElementById('property-page').classList.add('active'); renderProperties(); window.scrollTo({top:0,behavior:'smooth'}); }
-function closePropertyPage(){ showMainPage(); }
-function openJewelryPage(){ hideMainPage(); document.getElementById('jewelry-page').classList.add('active'); renderJewelry(); window.scrollTo({top:0,behavior:'smooth'}); }
-function closeJewelryPage(){ showMainPage(); }
-function openElectronicsPage(){ hideMainPage(); document.getElementById('electronics-page').classList.add('active'); renderElectronics(); window.scrollTo({top:0,behavior:'smooth'}); }
-function closeElectronicsPage(){ showMainPage(); }
+
+function hideMainPage(){ document.querySelector('.hero').style.display='none'; document.querySelectorAll('body > .section, body > .banner, body > .footer').forEach(el=>el.style.display='none'); document.querySelectorAll('.cars-page').forEach(el=>el.classList.remove('active')); }
+function showMainPage(){ document.querySelector('.hero').style.display=''; document.querySelectorAll('body > .section, body > .banner, body > .footer').forEach(el=>el.style.display=''); document.querySelectorAll('.cars-page').forEach(el=>el.classList.remove('active')); window.scrollTo({top:0,behavior:'smooth'}); }
+function openCarsPage(){ hideMainPage(); document.getElementById('cars-page').classList.add('active'); renderCars(); window.scrollTo({top:0,behavior:'smooth'}); } function closeCarsPage(){ showMainPage(); }
+function openWatchesPage(){ hideMainPage(); document.getElementById('watches-page').classList.add('active'); renderWatches(); window.scrollTo({top:0,behavior:'smooth'}); } function closeWatchesPage(){ showMainPage(); }
+function openPropertyPage(){ hideMainPage(); document.getElementById('property-page').classList.add('active'); renderProperties(); window.scrollTo({top:0,behavior:'smooth'}); } function closePropertyPage(){ showMainPage(); }
+function openJewelryPage(){ hideMainPage(); document.getElementById('jewelry-page').classList.add('active'); renderJewelry(); window.scrollTo({top:0,behavior:'smooth'}); } function closeJewelryPage(){ showMainPage(); }
+function openElectronicsPage(){ hideMainPage(); document.getElementById('electronics-page').classList.add('active'); renderElectronics(); window.scrollTo({top:0,behavior:'smooth'}); } function closeElectronicsPage(){ showMainPage(); }
+
 function renderCars(){
  document.getElementById('cars-count').textContent = cars.length + ' VEHICLES';
  document.getElementById('carsGrid').innerHTML=cars.map((c,i)=>`<article class="car-card"><div class="car-card-image"><img src="${c.img}" alt="${c.name}" loading="lazy"><span class="stock-pill">Listing</span></div><div class="car-card-body"><h3>${c.name}</h3><div class="trim">${c.specs.Engine}</div><div class="car-price"><span class="btc-icon">₿</span><span>${cryptoMoney(c.price)}</span></div><div class="car-actions"><button class="details-btn" onclick="showItemDetails('Cars', ${i})">VIEW DETAILS</button><button class="buy-btn" onclick="addItemToCart('Cars', ${i})">ADD TO CART</button></div></div></article>`).join('');
@@ -366,6 +225,8 @@ function renderElectronics(){
  document.getElementById('electronics-count').textContent = electronics.length + ' ITEMS';
  document.getElementById('electronicsGrid').innerHTML=electronics.map((e,i)=>`<article class="car-card"><div class="car-card-image"><img src="${e.img}" alt="${e.name}" loading="lazy"><span class="stock-pill">Listing</span></div><div class="car-card-body"><h3>${e.name}</h3><div class="trim">${e.specs.Type}</div><div class="car-price"><span class="btc-icon">₿</span><span>${cryptoMoney(e.price)}</span></div><div class="car-actions"><button class="details-btn" onclick="showItemDetails('Electronics', ${i})">VIEW DETAILS</button><button class="buy-btn" onclick="addItemToCart('Electronics', ${i})">ADD TO CART</button></div></div></article>`).join('');
 }
+
+// ⭐️ تابع نمایش جزئیات با گالری داینامیک ⭐️
 function showItemDetails(type, i){
  let item, kicker;
  if(type==='Cars'){item=cars[i];kicker='VEHICLE DETAILS';}
@@ -373,18 +234,56 @@ function showItemDetails(type, i){
  else if(type==='Property'){item=properties[i];kicker='PROPERTY DETAILS';}
  else if(type==='Jewelry'){item=jewelry[i];kicker='JEWELRY DETAILS';}
  else if(type==='Electronics'){item=electronics[i];kicker='ELECTRONICS DETAILS';}
+
  document.getElementById('detailKicker').textContent=kicker;
- document.getElementById('detailImage').src=item.img;
  document.getElementById('detailName').textContent=item.name;
  document.getElementById('detailDescription').textContent=item.desc;
  document.getElementById('detailPrice').textContent=cryptoMoney(item.price);
  document.getElementById('detailUsd').textContent='USD reference: '+moneyUSD(item.price);
  document.getElementById('detailSpecs').innerHTML=Object.entries(item.specs).map(([k,v])=>`<div class="spec-item"><small>${k}</small><b>${v}</b></div>`).join('');
+ 
+ // بخش گالری
+ const mainImg = document.getElementById('detailImage');
+ mainImg.src = item.img;
+ mainImg.style.transform = 'scale(1)';
+ mainImg.onmouseover = () => mainImg.style.transform = 'scale(1.1)';
+ mainImg.onmouseout = () => mainImg.style.transform = 'scale(1)';
+
+ // ساخت تصاویر کوچک (Thumbnails) با تصاویر مختلف برای هر محصول
+ // (برای واقعی شدن، به جای این لینک‌ها، لینک عکس‌های واقعی خودت را بگذار)
+ const galleryImages = [
+   item.img, 
+   'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=400&q=80', // نمای داخلی
+   'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=400&q=80', // نمای از پهلو
+   'https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=400&q=80'  // نمای پشت
+ ];
+
+ const thumbsContainer = document.getElementById('galleryThumbs');
+ thumbsContainer.innerHTML = ''; 
+
+ galleryImages.forEach((imgUrl, index) => {
+   const img = document.createElement('img');
+   img.src = imgUrl;
+   img.style.width = '70px'; img.style.height = '50px'; img.style.objectFit = 'cover';
+   img.style.borderRadius = '8px'; img.style.cursor = 'pointer';
+   img.style.border = index === 0 ? '2px solid #ff8a18' : '2px solid transparent';
+   img.style.transition = '0.3s';
+   
+   img.onclick = function() {
+     mainImg.src = imgUrl;
+     Array.from(thumbsContainer.children).forEach(child => child.style.border = '2px solid transparent');
+     this.style.border = '2px solid #ff8a18';
+   };
+   
+   thumbsContainer.appendChild(img);
+ });
+
  document.getElementById('detailAdd').onclick=()=>{addItemToCart(type, i);closeCarDetails()};
  document.getElementById('carModal').classList.add('open');
 }
 function closeCarDetails(){document.getElementById('carModal').classList.remove('open')}
 function moneyUSD(n){return '$'+n.toLocaleString('en-US')}
+
 function addItemToCart(type, i){
  let item;
  if(type==='Cars')item=cars[i];
@@ -398,31 +297,45 @@ function addItemToCart(type, i){
  renderCart();
  notify('Added to cart.');
 }
-function beginCheckout(){
- if(!cart.length){notify('Your cart is empty.');return}
- closeCart();
- hideMainPage();
- document.getElementById('checkoutPage').classList.add('active');
- renderCheckoutSummary();
- window.scrollTo({top:0,behavior:'smooth'});
-}
-function leaveCheckout(){
- document.getElementById('checkoutPage').classList.remove('active');
- showMainPage();
-}
+function beginCheckout(){ if(!cart.length){notify('Your cart is empty.');return} closeCart(); hideMainPage(); document.getElementById('checkoutPage').classList.add('active'); renderCheckoutSummary(); window.scrollTo({top:0,behavior:'smooth'}); }
+function leaveCheckout(){ document.getElementById('checkoutPage').classList.remove('active'); showMainPage(); }
 function renderCheckoutSummary(){
  const list=document.getElementById('checkoutItems');
  list.innerHTML=cart.map(x=>`<div class="checkout-line"><span>${x.item[0]} × ${x.qty}</span><strong>${cryptoMoney(priceOf(x.item)*x.qty)}</strong></div>`).join('');
  const total=cart.reduce((sum,x)=>sum+priceOf(x.item)*x.qty,0);
  document.getElementById('checkoutSubtotal').textContent=cryptoMoney(total);
  document.getElementById('checkoutTotal').textContent=cryptoMoney(total);
- document.getElementById('checkoutCoin').textContent=selectedCoin().name+' ('+selectedCoin().symbol+')';
+}
+
+async function processCryptoPayment() {
+    if (cart.length === 0) { alert("Your cart is empty!"); return; }
+    const btn = document.getElementById('payWithCryptoBtn');
+    btn.innerText = "Processing...";
+    btn.disabled = true;
+    const totalUsd = cart.reduce((sum, x) => sum + priceOf(x.item) * x.qty, 0);
+
+    try {
+        const response = await fetch('https://api.nowpayments.io/v1/invoice', {
+            method: 'POST',
+            headers: { 'x-api-key': '9625afd3-a2ea-4671-8f8b-112a3bc66b29', 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                price_amount: totalUsd, price_currency: 'usd', order_id: 'ORDER_' + Date.now(),
+                order_description: 'Crypto Luxury Purchase', success_url: 'https://ferank125.github.io/my-website/', cancel_url: 'https://ferank125.github.io/my-website/',
+                is_fixed_rate: true, is_fee_paid_by_user: true
+            })
+        });
+        const data = await response.json();
+        if (data.invoice_url) { window.location.href = data.invoice_url; } 
+        else { alert("خطا در ساخت فاکتور: " + (data.message || "مشکل نامشخص")); btn.innerText = "PAY WITH CRYPTO NOW"; btn.disabled = false; }
+    } catch (error) {
+        alert("خطا در ارتباط با سرور پرداخت: " + error.message);
+        btn.innerText = "PAY WITH CRYPTO NOW"; btn.disabled = false;
+    }
 }
 
 function notify(t){const n=document.getElementById('notice');n.textContent=t;n.classList.add('show');setTimeout(()=>n.classList.remove('show'),2400)}
 coinSelect.addEventListener('change',()=>{
-  draw();
-  renderCart();
+  draw(); renderCart();
   if(document.getElementById('cars-page').classList.contains('active')) renderCars();
   if(document.getElementById('watches-page').classList.contains('active')) renderWatches();
   if(document.getElementById('property-page').classList.contains('active')) renderProperties();
@@ -431,15 +344,6 @@ coinSelect.addEventListener('change',()=>{
   if(document.getElementById('checkoutPage').classList.contains('active')) renderCheckoutSummary();
   notify('Prices converted to '+selectedCoin().symbol)
 });
-function toggleHeaderSearch(){
- const bar=document.getElementById('headerSearch');bar.style.display=bar.style.display==='none'?'block':'none';
- if(bar.style.display==='block')document.getElementById('globalSearch').focus();
-}
-document.getElementById('lang').addEventListener('change',e=>{
- document.documentElement.dir=e.target.value.includes('فارسی')||e.target.value.includes('العربية')?'rtl':'ltr';
- notify('Language layout changed.');
-});
-draw();
-loadLiveRates();
-setInterval(loadLiveRates,60000);
+function toggleHeaderSearch(){ const bar=document.getElementById('headerSearch');bar.style.display=bar.style.display==='none'?'block':'none'; if(bar.style.display==='block')document.getElementById('globalSearch').focus(); }
+draw(); loadLiveRates(); setInterval(loadLiveRates,60000);
 </script></body></html>
