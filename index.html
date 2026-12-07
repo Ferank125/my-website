@@ -1,1 +1,266 @@
-<h1>My Secure Pentest Lab</h1><p>Server is running safely.</p>
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Emporium - Luxury Marketplace</title>
+    <style>
+        /* تنظیمات کلی */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #0a0a0a; color: #ffffff; padding: 20px; padding-bottom: 80px; }
+        .container { max-width: 600px; margin: 0 auto; }
+        
+        /* هدر سایت */
+        header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #333; }
+        .logo-text { font-size: 22px; font-weight: 900; letter-spacing: 1px; }
+        .logo-text span { color: #f97316; }
+        .cart-icon { position: relative; cursor: pointer; }
+        .cart-icon svg { width: 30px; height: 30px; fill: white; }
+        .cart-count { position: absolute; top: -5px; right: -10px; background-color: #f97316; color: black; font-size: 12px; font-weight: bold; width: 20px; height: 20px; border-radius: 50%; display: flex; justify-content: center; align-items: center; }
+
+        /* منوی دسته‌بندی */
+        .category-menu { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 20px; scrollbar-width: none; }
+        .category-menu::-webkit-scrollbar { display: none; }
+        .cat-btn { background-color: #151515; border: 1px solid #333; color: #aaa; padding: 8px 16px; border-radius: 20px; cursor: pointer; white-space: nowrap; font-size: 14px; transition: 0.3s; }
+        .cat-btn.active { background-color: #f97316; color: black; border-color: #f97316; font-weight: bold; }
+
+        /* استایل محصولات */
+        .product-card { background-color: #151515; border: 1px solid #333; border-radius: 16px; padding: 15px; margin-bottom: 15px; display: flex; gap: 15px; align-items: center; }
+        .product-img { width: 100px; height: 80px; border-radius: 8px; object-fit: cover; }
+        .product-info { flex: 1; }
+        .product-title { font-weight: bold; font-size: 15px; margin-bottom: 5px; }
+        .product-price { color: #f97316; font-weight: bold; font-size: 15px; margin-bottom: 10px; }
+        .btn-add { background-color: transparent; border: 1px solid #f97316; color: #f97316; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; transition: 0.3s; }
+        .btn-add:hover { background-color: #f97316; color: black; }
+
+        /* بخش سبد خرید و پرداخت */
+        #checkout-section { display: none; }
+        
+        h1 { font-size: 32px; font-weight: 900; text-transform: uppercase; margin: 30px 0 20px 0; letter-spacing: 1px; display: flex; align-items: center; gap: 15px;}
+        .step-circle { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #f97316; color: white; display: flex; justify-content: center; align-items: center; font-size: 18px; font-weight: bold; }
+        
+        .card { background-color: #151515; border: 1px solid #333; border-radius: 16px; padding: 20px; margin-bottom: 20px; }
+        .card.active { border: 2px solid #f97316; background: linear-gradient(145deg, #151515, #1f150a); }
+        
+        .radio-group { display: flex; align-items: center; gap: 15px; }
+        .radio-circle { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #555; display: flex; justify-content: center; align-items: center; flex-shrink: 0; }
+        .card.active .radio-circle { border-color: #fff; background-color: #fff; }
+        .card.active .radio-circle::after { content: ''; width: 10px; height: 10px; background-color: #151515; border-radius: 50%; }
+        .method-title { font-weight: bold; font-size: 16px; color: #f97316; margin-bottom: 5px; }
+        .method-desc { font-size: 13px; color: #aaa; line-height: 1.4; }
+
+        .checkbox-group { display: flex; align-items: center; gap: 12px; margin: 15px 0; font-size: 14px; color: #ddd;}
+        .checkbox-box { width: 22px; height: 22px; border-radius: 4px; border: 1px solid #555; background: #fff; flex-shrink: 0; }
+
+        .order-item { display: flex; gap: 15px; margin-bottom: 20px; }
+        .item-img { width: 70px; height: 70px; border-radius: 8px; object-fit: cover; }
+        .item-title { font-weight: bold; font-size: 15px; }
+        .item-price { font-weight: bold; color: #f97316; font-size: 15px; text-align: right; }
+
+        .totals { border-top: 1px solid #333; padding-top: 15px; margin-top: 15px; }
+        .total-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 15px; color: #aaa; }
+        .total-row span:last-child { color: white; font-weight: bold; }
+        
+        .grand-total-box { background: linear-gradient(145deg, #1a0b2e, #11051b); border: 1px solid #4a2c6d; border-radius: 16px; padding: 20px; text-align: center; margin-top: 20px; }
+        .grand-total-price { font-size: 32px; font-weight: 900; color: #f97316; margin-bottom: 20px; }
+        
+        .btn-pay { width: 100%; background-color: #4b1d7a; color: white; border: 1px solid #7e3bc0; padding: 16px; border-radius: 12px; font-size: 16px; font-weight: bold; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px; }
+        
+        .btn-back { background: none; border: none; color: #888; cursor: pointer; margin-bottom: 20px; display: flex; align-items: center; gap: 5px; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- هدر -->
+    <header>
+        <div class="logo-text">CRYPTO<span>EMPORIUM</span></div>
+        <div class="cart-icon" onclick="showCheckout()">
+            <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+            <span class="cart-count" id="cart-count">0</span>
+        </div>
+    </header>
+
+    <!-- بخش فروشگاه (Home) -->
+    <div id="home-section">
+        <!-- منوی دسته‌بندی -->
+        <div class="category-menu">
+            <button class="cat-btn active" onclick="filterCategory('all', this)">All Items</button>
+            <button class="cat-btn" onclick="filterCategory('automotive', this)">Automotive</button>
+            <button class="cat-btn" onclick="filterCategory('watches', this)">Watches</button>
+            <button class="cat-btn" onclick="filterCategory('jewelry', this)">Jewelry</button>
+            <button class="cat-btn" onclick="filterCategory('electronics', this)">Electronics</button>
+        </div>
+
+        <div id="products-container">
+            <!-- محصولات با جاوااسکریپت اینجا لود می‌شوند -->
+        </div>
+    </div>
+
+    <!-- بخش سبد خرید و پرداخت (Checkout) -->
+    <div id="checkout-section">
+        <button class="btn-back" onclick="showHome()">← Back to Shop</button>
+
+        <h1>
+            <div class="step-circle">4</div>
+            <div class="text">PAYMENT<br>OPTIONS</div>
+        </h1>
+
+        <div class="card active">
+            <div class="radio-group">
+                <div class="radio-circle"></div>
+                <div>
+                    <div class="method-title">CoinPayments.net</div>
+                    <div class="method-desc">Pay with Bitcoin, Ethereum, Solana, USDT, USDC and Dogecoin</div>
+                </div>
+            </div>
+        </div>
+
+        <label class="checkbox-group">
+            <div class="checkbox-box"></div> Add a note to your order
+        </label>
+        <label class="checkbox-group">
+            <div class="checkbox-box"></div> You must accept our Terms and Conditions
+        </label>
+
+        <h1 style="margin-top: 40px; font-size: 28px;">ORDER SUMMARY</h1>
+        
+        <div class="card">
+            <div id="cart-items-container"></div>
+
+            <div class="totals">
+                <div class="total-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal-text">0 BTC</span>
+                </div>
+                <div class="total-row">
+                    <span>Delivery</span>
+                    <span>0.0699 BTC</span>
+                </div>
+                <div style="font-size: 11px; color: #888; margin-bottom: 10px;">Worldwide Secure Transport</div>
+            </div>
+
+            <div class="grand-total-box">
+                <p>Total</p>
+                <div class="grand-total-price" id="total-text">0 BTC</div>
+                <button class="btn-pay" onclick="placeOrder()">
+                    <svg style="width: 20px; fill: white;" viewBox="0 0 24 24"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z"/></svg>
+                    Place Order
+                </button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // دیتابیس محصولات (دقیقاً شبیه سایت اصلی)
+    const allProducts = [
+        { id: 1, category: 'automotive', name: '2023 Lamborghini Huracan', price: 5.3386, img: 'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=200&q=80' },
+        { id: 2, category: 'automotive', name: '1965 Shelby Cobra RT4B', price: 2.4586, img: 'https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=200&q=80' },
+        { id: 3, category: 'watches', name: 'Rolex Batgirl GMT-Master II', price: 0.45, img: 'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=200&q=80' },
+        { id: 4, category: 'watches', name: 'Patek Philippe Nautilus', price: 1.2, img: 'https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=200&q=80' },
+        { id: 5, category: 'jewelry', name: 'Cartier Love Bracelet', price: 0.15, img: 'https://images.unsplash.com/photo-1599643478514-4a420bce2e7c?w=200&q=80' },
+        { id: 6, category: 'electronics', name: 'Sony A7R V Camera', price: 0.08, img: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=200&q=80' }
+    ];
+
+    let cart = [];
+    const DELIVERY_FEE = 0.0699;
+
+    // تابع برای نمایش محصولات در صفحه
+    function renderProducts(category) {
+        const container = document.getElementById('products-container');
+        container.innerHTML = '';
+        
+        const filtered = category === 'all' ? allProducts : allProducts.filter(p => p.category === category);
+        
+        filtered.forEach(product => {
+            container.innerHTML += `
+                <div class="product-card">
+                    <img src="${product.img}" class="product-img">
+                    <div class="product-info">
+                        <div class="product-title">${product.name}</div>
+                        <div class="product-price">${product.price} BTC</div>
+                        <button class="btn-add" onclick="addToCart(${product.id})">Add to Cart</button>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    // تابع برای فیلتر کردن دسته‌بندی‌ها
+    function filterCategory(category, btnElement) {
+        // تغییر ظاهر دکمه‌ها
+        document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
+        btnElement.classList.add('active');
+        // نمایش محصولات
+        renderProducts(category);
+    }
+
+    // تابع برای اضافه کردن به سبد
+    function addToCart(id) {
+        const product = allProducts.find(p => p.id === id);
+        cart.push(product);
+        updateCartUI();
+        alert(product.name + ' added to cart!');
+    }
+
+    // تابع برای آپدیت کردن ظاهر سایت (تعداد و لیست)
+    function updateCartUI() {
+        document.getElementById('cart-count').innerText = cart.length;
+
+        let container = document.getElementById('cart-items-container');
+        container.innerHTML = '';
+        let subtotal = 0;
+
+        cart.forEach((item) => {
+            subtotal += item.price;
+            container.innerHTML += `
+                <div class="order-item">
+                    <img src="${item.img}" class="item-img">
+                    <div style="flex:1;">
+                        <div class="item-title">${item.name}</div>
+                    </div>
+                    <div class="item-price">${item.price.toFixed(4)} BTC</div>
+                </div>
+            `;
+        });
+
+        document.getElementById('subtotal-text').innerText = subtotal.toFixed(4) + ' BTC';
+        
+        if (cart.length > 0) {
+            let total = subtotal + DELIVERY_FEE;
+            document.getElementById('total-text').innerText = total.toFixed(4) + ' BTC';
+        } else {
+            document.getElementById('total-text').innerText = '0 BTC';
+        }
+    }
+
+    // رفتن به صفحه پرداخت
+    function showCheckout() {
+        if (cart.length === 0) {
+            alert('Your cart is empty! Add items first.');
+            return;
+        }
+        document.getElementById('home-section').style.display = 'none';
+        document.getElementById('checkout-section').style.display = 'block';
+        window.scrollTo(0, 0);
+    }
+
+    // برگشت به صفحه اصلی
+    function showHome() {
+        document.getElementById('home-section').style.display = 'block';
+        document.getElementById('checkout-section').style.display = 'none';
+    }
+
+    // تابع دکمه پرداخت
+    function placeOrder() {
+        alert('This is a demo. To connect a real Crypto Payment Gateway (like CoinPayments), please contact the developer.');
+    }
+
+    // لود اولیه سایت (نمایش همه محصولات)
+    renderProducts('all');
+</script>
+
+</body>
+</html>
